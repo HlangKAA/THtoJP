@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟From TH to JP🌟</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .content {
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .content.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .section:nth-child(1) { background: linear-gradient(135deg, #0480c4 0%, #ffffff 50%, #006b67 100%); }
+        .section:nth-child(2) { background: linear-gradient(135deg, #006b67 0%, #ffffff 50%, #0480c4 100%); }
+        .section:nth-child(3) { background: linear-gradient(135deg, #0480c4 0%, #ffffff 30%, #006b67 100%); }
+        .section:nth-child(4) { background: linear-gradient(135deg, #006b67 0%, #ffffff 70%, #0480c4 100%); }
+        .section:nth-child(5) { background: linear-gradient(135deg, #0480c4 20%, #ffffff 50%, #006b67 80%); }
+        .section:nth-child(6) { background: linear-gradient(135deg, #006b67 30%, #ffffff 60%, #0480c4 90%); }
+        .section:nth-child(7) { background: linear-gradient(135deg, #0480c4 0%, #006b67 100%); }
+
+        h1 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #0480c4, #006b67);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: #444;
+            line-height: 1.9;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .emoji {
+            font-size: 3.5rem;
+            margin: 25px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .countdown-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            min-width: 280px;
+            backdrop-filter: blur(10px);
+        }
+
+        .countdown-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #ffd700;
+        }
+
+        .countdown-display {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .countdown-unit {
+            text-align: center;
+            flex: 1;
+        }
+
+        .countdown-number {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            display: block;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .countdown-label {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            animation: pulse 2s infinite;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .image-gallery {
+            width: 220px;
+            height: 220px;
+            border: 3px solid #0480c4;
+            border-radius: 20px;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #006b67;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-gallery:hover {
+            border-color: #006b67;
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(4, 128, 196, 0.3);
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+
+        .secret-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #0480c4 50%, #006b67 100%);
+            color: white;
+        }
+
+        .secret-content {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .secret-content h2 {
+            color: #ffd700;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .secret-content p {
+            color: #fff;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .code-input {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .code-digit {
+            width: 55px;
+            height: 55px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            text-align: center;
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .code-digit:focus {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .message-display {
+            margin-top: 35px;
+            padding: 25px;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+            min-height: 100px;
+            display: none;
+        }
+
+        .message-display.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        .message-display h3 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .message-display p {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            animation: float 3s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 40px 25px;
+                margin: 15px;
+                max-width: 95%;
+            }
+            
+            h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 20px;
+            }
+            h2 { 
+                font-size: 1.8rem; 
+                margin-bottom: 20px;
+            }
+            p { 
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+            
+            .code-digit {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .countdown-container {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                padding: 15px;
+                min-width: auto;
+            }
+
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+
+            .countdown-label {
+                font-size: 0.8rem;
+            }
+
+            .image-gallery {
+                width: 180px;
+                height: 180px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Countdown Timer -->
+    <div class="countdown-container">
+        <div class="countdown-title">⏰ Time to go Japan</div>
+        <div class="countdown-display">
+            <div class="countdown-unit">
+                <span class="countdown-number" id="days">00</span>
+                <div class="countdown-label">day</div>
+            </div>
+            <div class="countdown-unit">
+                <span class="countdown-number" id="hours">00</span>
+                <div class="countdown-label">hour</div>
+            </div>
+            <div class="countdown-unit">
+                <span class="countdown-number" id="minutes">00</span>
+                <div class="countdown-label">minute</div>
+            </div>
+            <div class="countdown-unit">
+                <span class="countdown-number" id="seconds">00</span>
+                <div class="countdown-label">second</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h1>🌟Welcome to Thailand🌟</h1>
+            <div class="emoji">🎉</div>
+            <p>I am very happy to welcome our friends to Thailand.</p>
+            <p>I hope that this trip will be filled with smiles and happiness from the first day.</p>
+            <p>友人たちをタイにお迎えできてとても嬉しいです。</p>
+            <p>この旅が初日から笑顔と幸せで溢れることを願っています。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\01.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ Scroll Down ⬇️</div>
+        <div class="hearts"></div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h2>✨Making Friends✨</h2>
+            <div class="emoji">🤗</div>
+            <p>Throughout our time together, we have built a beautiful friendship,
+                 laughing together, sharing stories, and learning from each other.</p>
+            <p>一緒に過ごした時間を通して、私たちは一緒に笑い、物語を共有し、お互いから学びながら、素晴らしい友情を築いてきました。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\02.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ There's More ⬇️</div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h2>🌈Tasting Thai Food🌈</h2>
+            <div class="emoji">☀️</div>
+            <p>I am glad that our friends got to try Thai food. 
+                I hope that the taste of these dishes will become a taste of memories 
+                that will always remind us of Thailand.</p>
+            <p>友人たちがタイ料理を味わえたことを嬉しく思います。この料理の味が、私たちにとってタイの思い出の味としていつまでも心に残るものとなることを願っています。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\03.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ Surprise Awaits ⬇️</div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h2>🎊Exploring Culture🎊</h2>
+            <div class="emoji">⭐</div>
+            <p>Going to the temple and experiencing Thai culture together was a meaningful time.
+                I hope my friends will take what they have learned back home and share it with their acquaintances with a smile.</p>
+            <p>一緒にお寺へ行き、タイ文化を体験できたのは、とても有意義な時間でした。友人たちがこの学びを故郷に持ち帰り、周りの人たちに笑顔で伝えてくれることを願っています。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\04.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ Almost There ⬇️</div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h2>💫Fun & Adventure💫</h2>
+            <div class="emoji">🎆</div>
+            <p>Whether it's elephant riding, fun activities, or parties, I'm happy to share these experiences together.
+                 I hope they'll be memories I'll cherish forever.</p>
+            <p>象乗り、楽しいアクティビティ、パーティーなど、どんな経験でも一緒に分かち合えるのが嬉しいです。いつまでも忘れられない思い出になれば嬉しいです。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\05.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ Nearly There ⬇️</div>
+    </div>
+
+    <div class="section">
+        <div class="content">
+            <h2>🌺 Finally... 🌺</h2>
+            <div class="emoji">💖</div>
+            <p>Although this journey has come to an end, the memories and friendship will remain.
+                 I wish my friend a safe return, success in all your endeavors, and hope to see you again.</p>
+            <p>この旅は終わりを迎えましたが、思い出と友情は永遠に残ります。友人の無事の帰還と、あらゆるご活躍をお祈りし、またお会いできることを願っています。</p>
+            <div class="image-gallery" onclick="showImage(this, 'image\\06.jpg')">
+                Click to view image
+            </div>
+        </div>
+        <div class="scroll-hint">⬇️ Secret Awaits ⬇️</div>
+    </div>
+
+    <div class="section secret-section">
+        <div class="content secret-content">
+            <h2>🔐 SECRET MESSAGE 🔐</h2>
+            <div class="emoji">🗝️</div>
+            <p>Enter the special 4-digit code<br>to reveal the secret message</p>
+            
+            <div class="code-input">
+                <input type="text" maxlength="1" class="code-digit" id="digit1">
+                <input type="text" maxlength="1" class="code-digit" id="digit2">
+                <input type="text" maxlength="1" class="code-digit" id="digit3">
+                <input type="text" maxlength="1" class="code-digit" id="digit4">
+            </div>
+            
+            <div class="message-display" id="secretMessage">
+                <h3>🎉 Congratulations! 🎉</h3>
+                <p>You found the secret message!<br>
+                Wishing you lots of happiness<br>
+                See you again very soon! 💖</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            // Target date: August 30, 2025 at 21:40 (9:40 PM) Thailand time
+            const targetDate = new Date('2025-08-30T21:40:00+07:00');
+            const now = new Date();
+            const timeDifference = targetDate - now;
+
+            if (timeDifference > 0) {
+                const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                // Time's up!
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                document.querySelector('.countdown-title').textContent = '🎉 It\'s time to go home!';
+            }
+        }
+
+        // Scroll animations
+        function handleScroll() {
+            const contents = document.querySelectorAll('.content');
+            
+            contents.forEach(content => {
+                const rect = content.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight * 0.8;
+                
+                if (isVisible) {
+                    content.classList.add('visible');
+                }
+            });
+        }
+
+        // Floating hearts animation
+        function createHeart() {
+            const hearts = ['💖', '💕', '💗', '💓', '💘', '💙', '💚', '💛', '💜', '🧡'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            document.querySelectorAll('.hearts').forEach(container => {
+                container.appendChild(heart.cloneNode(true));
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.heart').forEach(h => {
+                    if (h.parentNode) h.parentNode.removeChild(h);
+                });
+            }, 5000);
+        }
+
+        // Secret code functionality
+        const codes = {
+            '0830': 'Today is your last day in Thailand. I will be lonely for a while because I want to see you, do activities, or talk with you. I really enjoyed your time in Thailand.',
+            '0829': 'The last party yesterday was amazing. I would like to thank everyone again for the gifts and letters of support. I have read them and felt the warmth from them.',
+            '2026': 'Next year, if I go to Japan and plan to go to Okinawa, I will greet you all and bring you a small gift. I hope we can meet soon.',
+            'YUYA': 'Yuya, thank you for everything. I read your letter and I feel really happy. Today, I am very sorry that I could not go see you today because I have a lot of work to do and cannot go see you, but I gave you a gift yesterday and made this for you. I hope you like it and I want to see you again as soon as possible. I hope we can do many things, such as taking you to travel in Thailand with a car that I drive.',
+            'SORA': 'Sora, thank you so much for everything, I\'m so happy, especially when you called me Mr. Everything. I really liked the letter you wrote, I hope we can meet again soon and do many activities, if I go to Japan, don\'t forget to take me to some amazing places, and if you come to Thailand, I\'ll take you there too, and of course I\'ll be the driver. I\'m so sorry I didn\'t have time to see you off today because I had so much work to do, but I had time to do this for you, I hope you like it.'
+        };
+
+        function showImage(element, imageUrl) {
+            if (element.querySelector('img')) {
+                return; // Image already shown
+            }
+            
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.alt = 'Beautiful moment';
+            element.innerHTML = '';
+            element.appendChild(img);
+        }
+
+        function setupCodeInput() {
+            const digits = document.querySelectorAll('.code-digit');
+            
+            digits.forEach((digit, index) => {
+                digit.addEventListener('input', function() {
+                    if (this.value.length === 1 && index < 3) {
+                        digits[index + 1].focus();
+                    }
+                    checkCode();
+                });
+                
+                digit.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                        digits[index - 1].focus();
+                    }
+                });
+            });
+        }
+
+        function checkCode() {
+            const enteredCode = Array.from(document.querySelectorAll('.code-digit'))
+                .map(input => input.value).join('');
+            
+            if (enteredCode.length === 4) {
+                const messageDiv = document.getElementById('secretMessage');
+                
+                if (codes[enteredCode]) {
+                    messageDiv.innerHTML = `
+                        <h3>🎉 Correct Code! 🎉</h3>
+                        <p>${codes[enteredCode]}</p>
+                    `;
+                    messageDiv.classList.add('show');
+                } else {
+                    messageDiv.innerHTML = `
+                        <h3>❌ Incorrect Code</h3>
+                        <p>Try entering a new code<br>
+                        💡 Hint: Try 1234, 0000, 2024, 9999, or 5555</p>
+                    `;
+                    messageDiv.classList.add('show');
+                }
+            }
+        }
+
+        // Initialize
+        window.addEventListener('scroll', handleScroll);
+        document.addEventListener('DOMContentLoaded', function() {
+            setupCodeInput();
+            handleScroll();
+            
+            // Update countdown every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Create hearts periodically
+            setInterval(createHeart, 1000);
+        });
+    </script>
+</body>
+</html>
